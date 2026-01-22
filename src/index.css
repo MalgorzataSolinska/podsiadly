@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- animations / utilities --- */
+@layer utilities {
+  @keyframes slideUp {
+    0% {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  .animate-slideUp {
+    animation: slideUp 0.7s ease both;
+  }
+
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  .delay-400 {
+    animation-delay: 0.4s;
+  }
+}
+
+/* --- card / gallery hover visuals (replace flip-card rules) --- */
+/* smooth lift and shadow on hover */
+.card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  transform-origin: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  backface-visibility: hidden;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.18);
+}
+
+/* image scale on hover */
+.card-img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.3s ease;
+  will-change: transform, filter;
+  transform-origin: center center;
+}
+.card:hover .card-img,
+.card:focus-within .card-img {
+  transform: scale(1.06);
+  filter: brightness(0.9);
+}
+
+/* overlay that fades in on hover */
+.card-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.15));
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  transform: translateY(6px);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.card:hover .card-overlay,
+.card:focus-within .card-overlay,
+.group:hover .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* overlay text appearance */
+.card-overlay .meta {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.card:hover .card-overlay .meta,
+.card:focus-within .card-overlay .meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* small accessibility / layout helpers */
+.card {
+  display: block;
+  position: relative;
+}
+.card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  color: #fff;
+  pointer-events: none;
+}
+.card-overlay a {
+  pointer-events: auto;
+}
+
+/* optional debug helpers (remove if not needed) */
+/* .card { outline: 1px solid rgba(0,0,0,0.02); } */
+
+/* show carousel on landscape OR on medium+ screens; hide on portrait small screens */
+.show-carousel { display: none; }
+@media (min-width: 768px), (orientation: landscape) {
+  .show-carousel { display: block; }
+}
