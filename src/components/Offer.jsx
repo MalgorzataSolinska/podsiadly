@@ -82,9 +82,7 @@ export default function Offer() {
         </div>
 
         <div className='mt-8 text-center'>
-          <p className='text-sm text-gray-600 mb-3'>
-            Free, no‑obligation estimate — reply within 48h.
-          </p>
+          <p className='text-sm text-gray-600 mb-3'>Free, no‑obligation estimate — reply within 48h.</p>
           <a
             href='#contact'
             className='inline-block bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-md shadow transition'

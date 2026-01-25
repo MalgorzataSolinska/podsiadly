@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Logo from './Logo';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -46,18 +47,20 @@ export default function Header() {
     <header className='fixed w-full bg-primary-dark text-white shadow-md z-50'>
       {/* container with fixed height so font changes don't affect layout */}
       <div className='mx-auto max-w-7xl h-16 flex items-center justify-center relative px-4 md:px-6'>
-        {/* Logo fixed left — click returns to top (Hero) */}
-        <button
-          type='button'
-          onClick={() => {
-            setOpen(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          aria-label='Go to top / Home'
-          className='absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3 whitespace-nowrap focus:outline-none'
-        >
-          <span className='font-heading font-bold text-md md:text-lg leading-none hover:text-accent  ' >Podsiadly Construction</span>
-        </button>
+        {/* Logo fixed left */}
+        <div className='absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3 whitespace-nowrap'>
+          <button
+            type='button'
+            onClick={() => {
+              setOpen(false);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            aria-label='Go to top / Home'
+            className='flex items-center gap-3 focus:outline-none'
+          >
+            <Logo className='h-8 md:h-10' width={220} height={48} markWidth={80} markHeight={48} fontScale={1.00} />
+          </button>
+        </div>
 
         {/* Center area kept empty so header stays visually balanced */}
         <div className='flex-1' />
