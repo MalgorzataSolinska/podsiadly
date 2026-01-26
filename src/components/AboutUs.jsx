@@ -22,7 +22,7 @@ export default function AboutUs() {
             <img
               key={src + i}
               src={src}
-              alt={`About image ${i + 1}`}
+              alt={`About us ${i + 1}`}
               onError={(e) => (e.currentTarget.src = placeholder)}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
                 i === index ? 'opacity-100' : 'opacity-0 pointer-events-none'

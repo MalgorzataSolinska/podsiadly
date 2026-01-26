@@ -23,6 +23,8 @@ export default function Header() {
     };
   }, [open]);
 
+
+
   const handleScroll = (id) => {
     setOpen(false);
     const el = document.getElementById(id);
@@ -38,9 +40,8 @@ export default function Header() {
 
   const links = [
     { id: 'about', label: 'About' },
-    {id: 'offer', label: 'Offer' },
+    { id: 'offer', label: 'Offer' },
     { id: 'recentProjects', label: 'Recent Projects' },
-    
   ];
 
   return (
@@ -48,7 +49,7 @@ export default function Header() {
       {/* container with fixed height so font changes don't affect layout */}
       <div className='mx-auto max-w-7xl h-16 flex items-center justify-center relative px-4 md:px-6'>
         {/* Logo fixed left */}
-        <div className='absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3 whitespace-nowrap'>
+        <div className='absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3 whitespace-nowrap flex-shrink-0'>
           <button
             type='button'
             onClick={() => {
@@ -58,7 +59,16 @@ export default function Header() {
             aria-label='Go to top / Home'
             className='flex items-center gap-3 focus:outline-none'
           >
-            <Logo className='h-8 md:h-10' width={220} height={48} markWidth={80} markHeight={48} fontScale={1.00} />
+              <Logo
+                height={72}
+                markWidth={120}
+                markHeight={72}
+                markSpacing={12}
+                mainText='PODSIADLY'
+                subText='CONSTRUCTION'
+              />
+         
+            
           </button>
         </div>
 

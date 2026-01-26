@@ -130,7 +130,11 @@
 /* .card { outline: 1px solid rgba(0,0,0,0.02); } */
 
 /* show carousel on landscape OR on medium+ screens; hide on portrait small screens */
-.show-carousel { display: none; }
+.show-carousel {
+  display: none;
+}
 @media (min-width: 768px), (orientation: landscape) {
-  .show-carousel { display: block; }
+  .show-carousel {
+    display: block;
+  }
 }
