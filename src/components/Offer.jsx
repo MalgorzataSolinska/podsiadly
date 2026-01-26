@@ -12,23 +12,15 @@ export default function Offer() {
     },
     {
       key: 'new',
-      src: '/images/proj2.jpg',
+      src: '/images/about-4.jpg',
       title: 'New Construction',
       summary: 'Turnkey builds — foundations, structure and interior fit-out.',
       details:
         'Complete project delivery from site prep and foundations to final fit-out. We coordinate structural works, building envelopes and finish carpentry with licensed trades.',
     },
     {
-      key: 'pm',
-      src: '/images/proj3.jpg',
-      title: 'Project Management',
-      summary: 'Planning, permits and on-site supervision for smooth delivery.',
-      details:
-        'We handle permit submissions, scheduling, budgeting and on-site coordination. Regular updates and quality inspections ensure projects run on time and on budget.',
-    },
-    {
       key: 'carp',
-      src: '/images/hero.jpg',
+      src: '/images/about-3.jpg',
       title: 'Custom Carpentry & Finishes',
       summary: 'Built-ins, cabinets and tailored interior details.',
       details:
@@ -48,7 +40,7 @@ export default function Offer() {
           </p>
         </div>
 
-        <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
           {services.map((s) => (
             <article key={s.key} className='group card relative rounded-lg overflow-hidden shadow-sm flex flex-col'>
               {/* image area (overlay sits only over image) */}

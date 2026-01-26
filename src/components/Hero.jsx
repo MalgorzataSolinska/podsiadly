@@ -19,7 +19,7 @@ export default function Hero() {
       {/* Background image with subtle dark overlay */}
       <div
         className='absolute inset-0 bg-cover bg-center'
-        style={{ backgroundImage: "url('/images/hero.jpg')" }}
+        style={{ backgroundImage: "url('/images/hero.png')" }}
         aria-hidden='true'
       />
       <div className='absolute inset-0 bg-black/50 pointer-events-none' />
@@ -66,7 +66,7 @@ export default function Hero() {
           <div className='hidden lg:block'>
             <div className='rounded-lg overflow-hidden shadow-lg'>
               <img
-                src='/images/hero.jpg'
+                src='/images/hero.png'
                 alt='Workshop / company overview'
                 className='w-full h-56 object-cover sm:h-72 md:h-80'
                 loading='lazy'

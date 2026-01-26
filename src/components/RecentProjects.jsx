@@ -17,14 +17,14 @@ const projects = [
   },
   {
     id: 'new-build-house',
-    src: '/images/proj3.jpg',
+    src: '/images/proj4.jpg',
     title: 'New Build — Family Home',
     summary: 'Turnkey new construction: foundations, structure, interiors.',
     date: '2022',
   },
   {
     id: 'loft-extension',
-    src: '/images/proj4.jpg',
+    src: '/images/proj5.jpg',
     title: 'Loft Extension',
     summary: 'Loft conversion with structural reinforcement and insulation.',
     date: '2023',

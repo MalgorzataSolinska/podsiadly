@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 export default function AboutUs() {
-  const images = ['/images/about-1.jpg', '/images/about-2.jpg', '/images/about-3.jpg'];
+  const images = ['/images/about-1.jpg', '/images/about-2.jpg', '/images/about-3.jpg', '/images/about-4.jpg'];
   const placeholder = '/images/placeholder.jpg';
 
   const [index, setIndex] = useState(0);
@@ -15,9 +15,9 @@ export default function AboutUs() {
 
   return (
     <section id='about' className='py-16 px-4 bg-white text-gray-800'>
-      <div className='max-w-6xl mx-auto grid gap-8 md:grid-cols-2 items-center'>
+      <div className='max-w-6xl mx-auto grid gap-8 md:grid-cols-3 items-center'>
         {/* left: image carousel (hidden on small portrait via .show-carousel class) */}
-        <div className='show-carousel relative rounded-lg overflow-hidden shadow-lg h-64 md:h-96'>
+        <div className='show-carousel relative rounded-lg overflow-hidden shadow-lg h-64 md:h-96 md:col-span-1'>
           {images.map((src, i) => (
             <img
               key={src + i}
@@ -68,7 +68,7 @@ export default function AboutUs() {
         </div>
 
         {/* right: text + owner */}
-        <div className='space-y-6'>
+        <div className='space-y-6 md:col-span-2'>
           <h2 className='text-3xl font-extrabold'>About Us</h2>
 
           <div className='prose max-w-none text-gray-700'>
@@ -91,7 +91,7 @@ export default function AboutUs() {
             />
             <div>
               <p className='font-semibold'>Tomasz Podsiadly</p>
-              <p className='text-sm text-gray-500'>Founder — 30+ years experience</p>
+              <p className='text-sm text-gray-500'>Owner — 30+ years experience</p>
               <p className='mt-2 text-sm text-gray-600 max-w-md'>
                 Hands-on supervisor on most projects, focused on clear timelines, dependable craftsmanship and client
                 communication.
